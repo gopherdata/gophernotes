@@ -346,7 +346,7 @@ func render(mimeType string, data interface{}) Data {
 		b, err = ioutil.ReadAll(data)
 	case io.WriterTo:
 		var buf bytes.Buffer
-		data.WriteTo(&buf)
+		_, err = data.WriteTo(&buf)
 		b = buf.Bytes()
 	default:
 		panic(fmt.Errorf("unsupported type, cannot render: %T", data))
